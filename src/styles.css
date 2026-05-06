@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas-bg: #0a0a0a;
+  --color-canvas-grid: #1a1a1a;
+  --color-accent: #3b82f6;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-canvas-bg);
+  color: white;
+  font-family: 'Inter', system-ui, sans-serif;
+}

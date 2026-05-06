@@ -1,0 +1,38 @@
+<svg class="w-full h-screen bg-zinc-950" [class.cursor-crosshair]="toolService.currentTool() === 'pen'"
+  [class.cursor-cell]="toolService.currentTool() === 'eraser'">
+  <g [style.transform]="camera.transformString()">
+
+    <defs>
+      <pattern [id]="gridPatternId" width="50" height="50" patternUnits="userSpaceOnUse">
+        <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+      </pattern>
+    </defs>
+
+    <rect x="-50000" y="-50000" width="100000" height="100000" [attr.fill]="'url(#' + gridPatternId + ')'" />
+
+    @for (path of spatial.paths(); track path.id) {
+    <!-- Erase area -->
+    <path [attr.d]="path.data" [attr.data-id]="path.id" fill="none" stroke="transparent" stroke-width="24"
+      stroke-linecap="round" stroke-linejoin="round" class="pointer-events-auto cursor-pointer" />
+
+    <!-- Path -->
+    <path [attr.d]="path.data" fill="none" [attr.stroke]="path.color" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" class="pointer-events-none" />
+    }
+  </g>
+</svg>
+
+@if (supabase.isLoading()) {
+<div class="fixed inset-0 flex items-center justify-center pointer-events-none z-40">
+  <div
+    class="flex items-center gap-3 px-5 py-3 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-2xl text-zinc-400 text-sm">
+    <svg class="animate-spin w-4 h-4 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+    </svg>
+    Loading canvas…
+  </div>
+</div>
+}
+
+<app-toolbar />
